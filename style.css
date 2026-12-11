@@ -298,6 +298,54 @@ li {
     display: none;
 }
 
+/* The RSVP button she stole, held in front of her */
+.runner-loot {
+    position: absolute;
+    top: 64%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-8deg);
+    padding: 3px 10px;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 0.7em;
+    font-weight: 700;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.runner-loot[hidden] {
+    display: none;
+}
+
+/* She gets grumpier the more she's tapped (mood is set by runner.js) */
+.runner .brow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: rotate 0.3s ease;
+}
+
+.runner .cheek,
+.runner .face {
+    transition: fill 0.4s ease, opacity 0.4s ease;
+}
+
+.runner .frown {
+    display: none;
+}
+
+.runner-layer[data-mood="1"] .cheek { fill: #e8705e; opacity: 0.7; }
+
+.runner-layer[data-mood="2"] .cheek,
+.runner-layer[data-mood="3"] .cheek { fill: #e04b3c; opacity: 0.85; }
+.runner-layer[data-mood="2"] .brow-l,
+.runner-layer[data-mood="3"] .brow-l { rotate: 18deg; }
+.runner-layer[data-mood="2"] .brow-r,
+.runner-layer[data-mood="3"] .brow-r { rotate: -18deg; }
+
+.runner-layer[data-mood="3"] .face { fill: #f4b49c; }
+.runner-layer[data-mood="3"] .smile { display: none; }
+.runner-layer[data-mood="3"] .frown { display: inline; }
+
 /* Face the way she's running (scale, not transform, so it doesn't fight the hop) */
 .runner.facing-left .runner-body {
     scale: -1 1;
