@@ -110,6 +110,10 @@ p {
     margin-bottom: 4px;
 }
 
+.event-time {
+    margin-top: -10px;
+}
+
 .location-details {
     font-size: 1.3em;
     margin-bottom: 24px;
