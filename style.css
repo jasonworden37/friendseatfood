@@ -1,10 +1,14 @@
-/* Friendsgiving 2026 - styled after images/invitation.jpg */
+/* Family Christmas Party 2026 */
 :root {
-    --gingham: #6e1716;
-    --cream: #f8f3ea;
-    --navy: #2f3a5f;
-    --navy-soft: #4a5577;
-    --red: #8a1f1d;
+    --plaid: #8e1b1f;
+    --cream: #fbf7ef;
+    --green: #1f5e3b;
+    --green-soft: #3f7356;
+    --red: #b3262c;
+    --gold: #e0b341;
+    /* Kept so rsvp.html's inline styles still work */
+    --navy: var(--green);
+    --navy-soft: var(--green-soft);
 }
 
 /* Base styles */
@@ -16,19 +20,23 @@ html, body {
     overflow-x: hidden;
 }
 
-/* Red gingham tablecloth */
+/* Red and green holiday plaid */
 body {
-    background-color: var(--gingham);
+    background-color: var(--plaid);
     background-image:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 50%, transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.1) 50%, transparent 50%);
-    background-size: 110px 110px;
+        linear-gradient(90deg, rgba(31, 94, 59, 0.55) 30%, transparent 30%, transparent 70%, rgba(31, 94, 59, 0.55) 70%),
+        linear-gradient(rgba(31, 94, 59, 0.55) 30%, transparent 30%, transparent 70%, rgba(31, 94, 59, 0.55) 70%),
+        linear-gradient(90deg, transparent 48%, rgba(224, 179, 65, 0.35) 48%, rgba(224, 179, 65, 0.35) 52%, transparent 52%),
+        linear-gradient(transparent 48%, rgba(224, 179, 65, 0.35) 48%, rgba(224, 179, 65, 0.35) 52%, transparent 52%);
+    background-size: 120px 120px;
     background-attachment: fixed;
     font-family: 'Montserrat', sans-serif;
-    color: var(--navy);
+    color: var(--green);
 }
 
 .page-wrapper {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -37,41 +45,65 @@ body {
     box-sizing: border-box;
 }
 
-/* Cream card with the hand-drawn wobbly edge */
+/* Cream card with a candy-cane border */
 .card {
+    position: relative;
     background: var(--cream);
     width: 100%;
     max-width: 760px;
     padding: 56px 48px;
     box-sizing: border-box;
     text-align: center;
-    border-radius: 90px 170px 110px 190px / 150px 70px 130px 60px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    border: 12px solid transparent;
+    border-radius: 28px;
+    background:
+        linear-gradient(var(--cream), var(--cream)) padding-box,
+        repeating-linear-gradient(45deg, var(--red) 0 14px, #fff 14px 28px) border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.pumpkin {
-    width: 120px;
+.tree {
+    width: 110px;
     height: auto;
     display: block;
-    margin: 0 auto 4px;
+    margin: 0 auto 8px;
+}
+
+.tree-star {
+    fill: var(--gold);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.ornament { animation: glow 1.8s ease-in-out infinite alternate; }
+.o1 { fill: var(--red); }
+.o2 { fill: var(--gold); animation-delay: -0.6s; }
+.o3 { fill: #fff; animation-delay: -1.2s; }
+
+.kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    color: var(--red);
+    margin: 0 0 4px;
 }
 
 h1 {
-    font-family: 'Abril Fatface', serif;
-    font-weight: 400;
-    font-size: 5.5em;
+    font-family: 'Mountains of Christmas', serif;
+    font-weight: 700;
+    font-size: 5em;
     line-height: 1;
     margin: 0 0 24px;
-    color: var(--navy);
-    letter-spacing: -0.01em;
+    color: var(--red);
 }
 
 h2 {
-    font-family: 'Abril Fatface', serif;
-    font-weight: 400;
-    font-size: 1.8em;
+    font-family: 'Mountains of Christmas', serif;
+    font-weight: 700;
+    font-size: 2.2em;
     margin: 0 0 16px;
-    color: var(--navy);
+    color: var(--green);
 }
 
 p {
@@ -92,13 +124,13 @@ p {
 }
 
 .tagline {
-    color: var(--navy-soft);
+    color: var(--green-soft);
     margin-bottom: 28px;
 }
 
 .rsvp-button {
     font-family: 'Montserrat', sans-serif;
-    background-color: var(--navy);
+    background-color: var(--green);
     color: var(--cream);
     padding: 12px 28px;
     font-size: 1.1em;
@@ -117,7 +149,7 @@ p {
 .rsvp-info {
     margin-top: 40px;
     padding-top: 28px;
-    border-top: 2px dashed rgba(47, 58, 95, 0.3);
+    border-top: 2px dashed rgba(31, 94, 59, 0.3);
 }
 
 ul {
@@ -134,7 +166,7 @@ li {
 /* Shown automatically while the bring list is empty */
 .empty-note {
     display: none;
-    color: var(--navy-soft);
+    color: var(--green-soft);
     font-style: italic;
 }
 
@@ -145,20 +177,20 @@ li {
 /* Phones */
 @media only screen and (max-width: 767px) {
     body {
-        background-size: 60px 60px;
+        background-size: 70px 70px;
     }
 
     .card {
-        padding: 40px 24px;
-        border-radius: 50px 80px 60px 90px / 70px 40px 80px 35px;
+        padding: 40px 22px;
+        border-width: 8px;
     }
 
-    .pumpkin {
-        width: 84px;
+    .tree {
+        width: 80px;
     }
 
     h1 {
-        font-size: 3em;
+        font-size: 3.2em;
     }
 
     .event-details {
@@ -170,182 +202,39 @@ li {
     }
 }
 
-/* Tiny turkeys running around (added by turkeys.js) */
-.page-wrapper {
-    position: relative;
-    z-index: 1;
-}
-
-.turkey-layer {
+/* Falling snow (added by snow.js), behind the card */
+.snow-layer {
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    /* Above the card so turkeys run across it (lots of room on phones) */
-    z-index: 2;
+    z-index: 0;
 }
 
-.turkey {
+.snowflake {
     position: absolute;
-    left: 0;
-    width: 44px;
-    animation: run-right 14s linear infinite;
-    pointer-events: auto;
-    cursor: crosshair;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-
-/* Bigger tap target than the turkey itself */
-.turkey::after {
-    content: '';
-    position: absolute;
-    inset: -12px;
-}
-
-.turkey svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    animation: bob 0.25s ease-in-out infinite alternate;
-}
-
-.turkey-leg {
-    transform-box: fill-box;
-    transform-origin: top;
-    animation: step 0.25s ease-in-out infinite alternate;
-}
-
-.turkey-leg-b {
-    animation-direction: alternate-reverse;
-}
-
-.turkey-bubble {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-bottom: 4px;
-    padding: 2px 8px;
-    background: var(--cream);
-    color: var(--navy);
-    font-size: 0.75em;
-    font-weight: 600;
-    white-space: nowrap;
-    border-radius: 999px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* run-left mirrors the whole turkey, so mirror the bubble back to keep it readable */
-.turkey.running-left .turkey-bubble {
-    transform: translateX(-50%) scaleX(-1);
-}
-
-/* Height, speed and direction are randomized each lap by turkeys.js */
-.t2 { width: 34px; animation: run-left 19s linear -6s infinite; }
-.t3 { width: 30px; animation: run-left 22s linear -12s infinite; }
-.t4 { width: 38px; animation-delay: -3s; }
-
-/* The one who figured out what the party is about */
-.t5 { width: 40px; animation: panic 12s linear 2s infinite backwards; }
-.t5 svg, .t5 .turkey-leg { animation-duration: 0.1s; }
-
-/* Bonked */
-.turkey.dead {
-    animation-play-state: paused;
-    pointer-events: none;
-}
-
-.turkey.dead svg {
-    animation: bonked 0.9s ease-in forwards;
-}
-
-.turkey.dead .turkey-leg,
-.turkey.dead .turkey-bubble {
-    animation: none;
-    visibility: hidden;
-}
-
-.turkey-score {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    padding: 6px 14px;
-    background: var(--cream);
-    color: var(--navy);
-    font-weight: 600;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.turkey-score.visible {
-    opacity: 1;
-}
-
-.turkey-feather {
-    position: absolute;
-    width: 6px;
-    height: 12px;
-    margin: -6px 0 0 -3px;
+    top: -10px;
+    background: #fff;
     border-radius: 50%;
-    animation: feather 0.9s ease-out forwards;
+    animation: snowfall linear infinite;
 }
 
-.turkey-points {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    color: #f1c40f;
-    font-weight: 700;
-    font-size: 1.2em;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    animation: points 0.9s ease-out forwards;
+@keyframes snowfall {
+    from { transform: translate(0, -10px); }
+    to   { transform: translate(var(--drift), calc(100vh + 20px)); }
 }
 
-@keyframes bonked {
-    0%   { transform: translateY(0) rotate(0); opacity: 1; }
-    30%  { transform: translateY(-14px) rotate(120deg); opacity: 1; }
-    100% { transform: translateY(16px) rotate(180deg); opacity: 0; }
+@keyframes twinkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.15); opacity: 0.8; }
 }
 
-@keyframes feather {
-    from { transform: translate(0, 0) rotate(0); opacity: 1; }
-    to   { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
-}
-
-@keyframes points {
-    from { transform: translate(-50%, -50%); opacity: 1; }
-    to   { transform: translate(-50%, -250%); opacity: 0; }
-}
-
-@keyframes run-right {
-    from { transform: translateX(-80px); }
-    to   { transform: translateX(calc(100vw + 80px)); }
-}
-
-@keyframes run-left {
-    from { transform: translateX(calc(100vw + 80px)) scaleX(-1); }
-    to   { transform: translateX(-80px) scaleX(-1); }
-}
-
-@keyframes panic {
-    0%        { transform: translateX(-200px); }
-    35%, 100% { transform: translateX(calc(100vw + 200px)); }
-}
-
-@keyframes bob {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-3px); }
-}
-
-@keyframes step {
-    from { transform: rotate(-25deg); }
-    to   { transform: rotate(25deg); }
+@keyframes glow {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .turkey-layer {
-        display: none;
-    }
+    .snow-layer { display: none; }
+    .tree-star, .ornament { animation: none; }
 }
