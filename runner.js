@@ -69,7 +69,7 @@
         ['r2', 12, 20],
     ];
 
-    const sayings = ['Merry Christmas!', 'Ho ho ho!', 'Where are the cookies?', 'See you on the 18th!', 'Happy holidays!', "Where's the wine?", 'I WANT ROLLLLLSSS'];
+    const sayings = ['Where are the cookies?', "Where's the wine?", 'I WANT ROLLLLLSSS'];
 
     const layer = document.createElement('div');
     layer.className = 'runner-layer';
