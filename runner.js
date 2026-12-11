@@ -97,7 +97,7 @@
         if (runner.classList.contains('hopping')) {
             return;
         }
-        runner.querySelector('.runner-bubble').textContent = pick(sayings);
+        runner.querySelector('.runner-bubble').textContent = 'DONT TOUCH ME';
         runner.classList.add('hopping');
         setTimeout(() => runner.classList.remove('hopping'), 700);
     }
