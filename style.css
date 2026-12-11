@@ -238,3 +238,110 @@ li {
     .snow-layer { display: none; }
     .tree-star, .ornament { animation: none; }
 }
+
+/* Cartoon family member running around (added by runner.js), above the card */
+.runner-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.runner {
+    position: absolute;
+    left: 0;
+    width: 90px;
+    animation: run-right 12s linear infinite;
+    pointer-events: auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.r2 { width: 72px; animation-delay: -6s; }
+
+.runner-body svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: bob 0.22s ease-in-out infinite alternate;
+}
+
+.runner.hopping .runner-body {
+    animation: hop 0.7s ease-out;
+}
+
+.runner-leg, .runner-arm {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: step 0.22s ease-in-out infinite alternate;
+}
+
+.runner-leg-b, .runner-arm {
+    animation-direction: alternate-reverse;
+}
+
+.runner-arm-b {
+    animation-direction: alternate;
+}
+
+.runner-bubble {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 2px;
+    padding: 2px 8px;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 0.75em;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 999px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.runner-bubble:empty {
+    display: none;
+}
+
+/* run-left mirrors the whole runner, so mirror the bubble back to keep it readable */
+.runner.running-left .runner-bubble {
+    transform: translateX(-50%) scaleX(-1);
+}
+
+@keyframes run-right {
+    from { transform: translateX(-100px); }
+    to   { transform: translateX(calc(100vw + 100px)); }
+}
+
+@keyframes run-left {
+    from { transform: translateX(calc(100vw + 100px)) scaleX(-1); }
+    to   { transform: translateX(-100px) scaleX(-1); }
+}
+
+@keyframes bob {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-3px); }
+}
+
+@keyframes step {
+    from { transform: rotate(-28deg); }
+    to   { transform: rotate(28deg); }
+}
+
+@keyframes hop {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    40%      { transform: translateY(-40px) rotate(-10deg); }
+    70%      { transform: translateY(-10px) rotate(6deg); }
+}
+
+@media only screen and (max-width: 767px) {
+    .runner { width: 64px; }
+    .r2 { width: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .runner-layer { display: none; }
+}
