@@ -63,10 +63,10 @@
             </g>
         </svg>`;
 
-    // [css class, seconds per lap (min, max)]
+    // [css class, running speed in pixels per second (min, max)]
     const runners = [
-        ['r1', 9, 16],
-        ['r2', 12, 20],
+        ['r1', 140, 300],
+        ['r2', 110, 240],
     ];
 
     const sayings = ['Where are the cookies?', "Where's the wine?", 'I WANT ROLLLLLSSS'];
@@ -83,28 +83,27 @@
         return list[Math.floor(Math.random() * list.length)];
     }
 
-    // New speed, height and direction for each lap
-    function randomizeRun(runner, minSec, maxSec) {
-        runner.style.top = random(4, 80) + 'vh';
-        runner.style.animationDuration = random(minSec, maxSec).toFixed(1) + 's';
-        const runLeft = Math.random() < 0.5;
-        runner.style.animationName = runLeft ? 'run-left' : 'run-right';
-        runner.classList.toggle('running-left', runLeft);
-        runner.querySelector('.runner-bubble').textContent = Math.random() < 0.6 ? pick(sayings) : '';
+    // Somewhere on screen to run to next, keeping her fully visible
+    function newTarget(state) {
+        const width = state.el.offsetWidth;
+        const height = state.el.offsetHeight;
+        state.tx = random(0, Math.max(0, window.innerWidth - width));
+        state.ty = random(30, Math.max(30, window.innerHeight - height));
+        state.speed = random(state.minSpeed, state.maxSpeed);
     }
 
     function hop(runner) {
         if (runner.classList.contains('hopping')) {
             return;
         }
-        runner.querySelector('.runner-bubble').textContent = 'DONT TOUCH ME';
+        runner.querySelector('.runner-bubble').textContent = 'dont TOUCH me!';
         runner.classList.add('hopping');
         setTimeout(() => runner.classList.remove('hopping'), 700);
     }
 
     document.body.prepend(layer);
 
-    runners.forEach(([cls, minSec, maxSec]) => {
+    const states = runners.map(([cls, minSpeed, maxSpeed]) => {
         const runner = document.createElement('div');
         runner.className = 'runner ' + cls;
         runner.innerHTML = '<div class="runner-body">' + runnerSvg + '</div><span class="runner-bubble"></span>';
@@ -113,14 +112,57 @@
             event.preventDefault();
             hop(runner);
         });
-        // Leg and arm animations bubble up here too, so only react to the run itself
-        runner.addEventListener('animationiteration', (event) => {
-            if (event.target === runner) {
-                randomizeRun(runner, minSec, maxSec);
-            }
-        });
 
         layer.appendChild(runner);
-        randomizeRun(runner, minSec, maxSec);
+
+        // Start just off one side of the screen and run in
+        const fromLeft = Math.random() < 0.5;
+        const state = {
+            el: runner,
+            bubble: runner.querySelector('.runner-bubble'),
+            x: fromLeft ? -runner.offsetWidth : window.innerWidth,
+            y: random(30, window.innerHeight * 0.7),
+            minSpeed,
+            maxSpeed,
+        };
+        newTarget(state);
+        return state;
     });
+
+    let last = performance.now();
+
+    function frame(now) {
+        // Cap the step so she doesn't teleport after the tab was in the background
+        const dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
+
+        states.forEach((state) => {
+            const dx = state.tx - state.x;
+            const dy = state.ty - state.y;
+            const dist = Math.hypot(dx, dy);
+            const step = state.speed * dt;
+
+            if (dist <= step) {
+                state.x = state.tx;
+                state.y = state.ty;
+                newTarget(state);
+                // Sometimes say something new on the next run, sometimes go quiet
+                if (Math.random() < 0.4) {
+                    state.bubble.textContent = Math.random() < 0.6 ? pick(sayings) : '';
+                }
+            } else {
+                state.x += (dx / dist) * step;
+                state.y += (dy / dist) * step;
+                if (Math.abs(dx) > 1) {
+                    state.el.classList.toggle('facing-left', dx < 0);
+                }
+            }
+
+            state.el.style.transform = `translate(${state.x}px, ${state.y}px)`;
+        });
+
+        requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
 })();

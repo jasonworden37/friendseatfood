@@ -250,16 +250,16 @@ li {
 
 .runner {
     position: absolute;
+    top: 0;
     left: 0;
     width: 90px;
-    animation: run-right 12s linear infinite;
     pointer-events: auto;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
 
-.r2 { width: 72px; animation-delay: -6s; }
+.r2 { width: 72px; }
 
 .runner-body svg {
     display: block;
@@ -306,19 +306,9 @@ li {
     display: none;
 }
 
-/* run-left mirrors the whole runner, so mirror the bubble back to keep it readable */
-.runner.running-left .runner-bubble {
-    transform: translateX(-50%) scaleX(-1);
-}
-
-@keyframes run-right {
-    from { transform: translateX(-100px); }
-    to   { transform: translateX(calc(100vw + 100px)); }
-}
-
-@keyframes run-left {
-    from { transform: translateX(calc(100vw + 100px)) scaleX(-1); }
-    to   { transform: translateX(-100px) scaleX(-1); }
+/* Face the way she's running (scale, not transform, so it doesn't fight the hop) */
+.runner.facing-left .runner-body {
+    scale: -1 1;
 }
 
 @keyframes bob {
