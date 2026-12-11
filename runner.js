@@ -35,10 +35,6 @@
             <!-- hoop earrings -->
             <circle cx="26.5" cy="64" r="3.2" fill="none" stroke="#d9a93b" stroke-width="1.6"/>
             <circle cx="73.5" cy="64" r="3.2" fill="none" stroke="#d9a93b" stroke-width="1.6"/>
-            <!-- hair (front): middle part framing the face -->
-            <path d="M50 26 C36 26, 26 34, 25 50 C24 64, 24 80, 22 96 C18 80, 17 60, 21 44 C25 28, 38 21, 50 21 Z" fill="#3a271c"/>
-            <path d="M50 26 C64 26, 74 34, 75 50 C76 64, 76 80, 78 96 C82 80, 83 60, 79 44 C75 28, 62 21, 50 21 Z" fill="#3a271c"/>
-            <path d="M50 24 C42 26, 32 32, 28 46 C34 36, 42 30, 50 28 C58 30, 66 36, 72 46 C68 32, 58 26, 50 24 Z" fill="#3a271c"/>
             <!-- brows -->
             <path d="M35 43 C38 39.5, 44 39.5, 46 41.5" stroke="#2a1a12" stroke-width="2.8" fill="none" stroke-linecap="round"/>
             <path d="M54 41.5 C56 39.5, 62 39.5, 65 43" stroke="#2a1a12" stroke-width="2.8" fill="none" stroke-linecap="round"/>
